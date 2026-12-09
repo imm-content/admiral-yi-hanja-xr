@@ -4,16 +4,17 @@
 
 /* 제4막: 바다를 가리는 국방색 도형 및 줄무늬 오버레이를 사용하지 않습니다. */
 .stage canvas{width:100%;height:100%}.subtitle,.strait{display:none!important}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script></head><body><header><h1>⚓ 이순신 한자학습 XR</h1><p>열두 척의 기적, 한문으로 만나다 · 체험형 학습관</p></header><main class="wrap"><nav class="nav" id="nav"></nav><section class="stage" id="view"><div class="badge" id="badge">울돌목의 바다 · 3D 학습 체험</div><div class="count" id="count">조선 수군 1 / 12척</div></section><div class="status" id="status">판옥선 12척을 불러오는 중입니다…</div><div class="toolbar"><button class="primary" id="play" disabled>▶ 제1막 체험 시작</button><button id="speak">🔊 한문·뜻 다시 듣기</button><button id="prev">← 이전 막</button><button id="next">다음 막 →</button></div><section class="lesson"><div class="hint" id="sceneTitle"></div><div class="hanja" id="hanja"></div><div class="readingText" id="reading"></div><div class="meaning" id="meaning"></div><div class="hint" id="explain"></div></section><section class="quiz"><strong>한자 확인 문제</strong><p id="question"></p><div id="choices"></div><p class="result" id="result" aria-live="polite"></p></section></main><footer>역사·한자 교육용 재구성 · 3D 판옥선 및 효과 연출 · 이순신 장군의 실제 음성은 아닙니다. 남성 음성은 브라우저의 설치 음성에 따라 달라집니다.</footer>
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script></head><body><header><h1>⚓ 이순신 한자학습 XR</h1><p>열두 척의 기적, 한문으로 만나다 · 체험형 학습관</p></header><main class="wrap"><nav class="nav" id="nav"></nav><section class="stage" id="view"><div class="badge" id="badge">울돌목의 바다 · 3D 학습 체험</div><div class="count" id="count">조선 수군 1 / 12척</div></section><div class="status" id="status">체험할 막을 선택하세요.</div><div class="toolbar"><button class="primary" id="play" disabled>▶ 제1막 체험 시작</button><button id="speak">🔊 한문·뜻 다시 듣기</button><button id="prev">← 이전 막</button><button id="next">다음 막 →</button></div><section class="lesson"><div class="hint" id="sceneTitle"></div><div class="hanja" id="hanja"></div><div class="readingText" id="reading"></div><div class="meaning" id="meaning"></div><div class="hint" id="explain"></div></section><section class="quiz"><strong>한자 확인 문제</strong><p id="question"></p><div id="choices"></div><p class="result" id="result" aria-live="polite"></p></section></main><footer>역사·한자 교육용 재구성 · PNG 함선 및 3D 바다 효과 연출 · 이순신 장군의 실제 음성은 아닙니다. 남성 음성은 브라우저의 설치 음성에 따라 달라집니다.</footer>
 <script type="module">
-import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const status=document.querySelector('#status'),view=document.querySelector('#view');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xc2d6e0);const camera=new THREE.PerspectiveCamera(50,1,.01,100);camera.position.set(0,2.8,6.5);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.xr.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;view.prepend(renderer.domElement);const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,.1,0);orbit.enableDamping=true;orbit.update();scene.add(new THREE.HemisphereLight(0xffffff,0x507187,2.5));const sun=new THREE.DirectionalLight(0xfff6df,2.3);sun.position.set(2,7,4);scene.add(sun);
-const world=new THREE.Group();scene.add(world);world.visible=false;const seaGeo=new THREE.PlaneGeometry(8,8,220,220);seaGeo.rotateX(-Math.PI/2);const seaTexture=new THREE.TextureLoader().load('https://imm-content.github.io/admiral-yi-battle-xr/uldolmok-sea-texture.png',()=>{status.textContent=status.textContent.replace('바다 이미지 로딩 중…','바다 이미지 적용 완료');},undefined,()=>{console.warn('울돌목 바다 이미지를 불러오지 못했습니다.');});
+const mobile=matchMedia("(pointer:coarse)").matches||innerWidth<700;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xc2d6e0);const camera=new THREE.PerspectiveCamera(50,1,.01,100);camera.position.set(0,2.8,6.5);const renderer=new THREE.WebGLRenderer({antialias:!mobile,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1:1.75));renderer.xr.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;view.prepend(renderer.domElement);const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,.1,0);orbit.enableDamping=true;orbit.update();scene.add(new THREE.HemisphereLight(0xffffff,0x507187,2.5));const sun=new THREE.DirectionalLight(0xfff6df,2.3);sun.position.set(2,7,4);scene.add(sun);
+const world=new THREE.Group();scene.add(world);world.visible=false;const seaGeo=new THREE.PlaneGeometry(8,8,mobile?80:160,mobile?80:160);seaGeo.rotateX(-Math.PI/2);const seaTexture=new THREE.TextureLoader().load('https://imm-content.github.io/admiral-yi-battle-xr/uldolmok-sea-texture.png',()=>{status.textContent=status.textContent.replace('바다 이미지 로딩 중…','바다 이미지 적용 완료');},undefined,()=>{console.warn('울돌목 바다 이미지를 불러오지 못했습니다.');});
 seaTexture.colorSpace=THREE.SRGBColorSpace;
 seaTexture.wrapS=THREE.ClampToEdgeWrapping;seaTexture.wrapT=THREE.ClampToEdgeWrapping;
 seaTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-const seaMat=new THREE.MeshStandardMaterial({map:seaTexture,color:0xffffff,metalness:.08,roughness:.78,transparent:true,opacity:.98,side:THREE.DoubleSide});
+const seaMat=new THREE.MeshStandardMaterial({map:seaTexture,color:0xffffff,metalness:.08,roughness:.78,transparent:false,opacity:1,side:THREE.DoubleSide});
 seaMat.onBeforeCompile=(shader)=>{
  shader.uniforms.uWaveTime={value:0};shader.uniforms.uWaveAmp={value:1};seaMat.userData.waveShader=shader;
  shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
@@ -61,10 +62,10 @@ const scenes=[
 {title:'제5막 · 명량해전',hanja:'鳴梁海戰',reading:'명량해전',meaning:'명량에서 벌어진 해전',explain:'鳴(울 명) · 梁(들보 량) · 海(바다 해) · 戰(싸울 전). 1597년 명량해전의 역사적 배경을 듣고 학습을 마칩니다.',question:'「海戰」의 뜻은?',choices:['바다에서 벌이는 전투','산에서 벌이는 전투','배를 만드는 일'],answer:0}
 ];
 const coords=[[-1.65,-2],[-.55,-2],[.55,-2],[1.65,-2],[-1.65,-.65],[-.55,-.65],[.55,-.65],[1.65,-.65],[-1.65,.70],[-.55,.70],[.55,.70],[1.65,.70]];
-const ships=Array(12).fill(null);const loader=new GLTFLoader();
+const ships=Array(12).fill(null);const loader=new THREE.TextureLoader();
 let loadedCount=0, fleetReady=false, act1Spoken=false;
-// 이순신 장군과 일본군 함선은 각기 별도의 GLB 파일을 사용합니다.
-let admiral3D=null, enemyShip=null, enemyLoaded=false; const enemyFleet=[]; const enemySinkTimes=new Map(); let battleShotsFired=0;
+// 장군과 일본군 함선은 PNG 이미지를 사용합니다.
+let enemyShip=null, enemyLoaded=false; const enemyFleet=[]; const enemySinkTimes=new Map(); let battleShotsFired=0;
 const islandGroup=new THREE.Group();world.add(islandGroup);
 function makeIsland(side){
  const group=new THREE.Group();
@@ -85,59 +86,44 @@ const shots=[];
 const cannonGeo=new THREE.SphereGeometry(.045,12,10);
 const cannonMat=new THREE.MeshStandardMaterial({color:0x14191c,roughness:.7});
 function clearShots(){shots.forEach(s=>shotGroup.remove(s.mesh));shots.length=0;}
-function normalizeModel(model,height=.48){
- model.updateMatrixWorld(true);
- const b=new THREE.Box3().setFromObject(model),sz=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());
- const factor=height/Math.max(sz.x,sz.y,sz.z);
- model.scale.multiplyScalar(factor);
- model.position.set(-center.x*factor,-b.min.y*factor,-center.z*factor);
- return model;
+// PNG textures: bounded resolution, one texture per file, shared by all enemy sprites.
+const textures=new Map();
+function getTexture(name){
+ if(!textures.has(name)) textures.set(name,loader.loadAsync('./assets/'+name+'.png').then(tex=>{
+  const im=tex.image, limit=mobile?512:1024, ratio=Math.min(1,limit/Math.max(im.width,im.height));
+  if(ratio<1){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*ratio));c.height=Math.max(1,Math.round(im.height*ratio));c.getContext('2d').drawImage(im,0,0,c.width,c.height);tex.image=c;}
+  tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;return tex;
+ }).catch(e=>{textures.delete(name);throw Error(name+'.png 로딩 실패');}));
+ return textures.get(name);
 }
-function loadExtra(urls,onload){
- const attempt=i=>{if(i>=urls.length)return Promise.reject(Error('모델 경로를 찾을 수 없습니다: '+urls.join(', ')));
- return new Promise((resolve,reject)=>loader.load(urls[i],g=>resolve(g.scene),undefined,reject)).catch(()=>attempt(i+1))};
- return attempt(0).then(onload);
+function imageRoot(tex,height){
+ const root=new THREE.Group(), sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.025,depthWrite:false}));
+ sprite.scale.set(height*tex.image.width/tex.image.height,height,1);sprite.center.set(.5,.12);root.add(sprite);root.userData.sprite=sprite;root.visible=false;world.add(root);return root;
 }
-loadExtra(['./assets/admiral-yi-sunsin.glb'],model=>{
- admiral3D=new THREE.Group();admiral3D.add(normalizeModel(model,.64));
- admiral3D.visible=false;world.add(admiral3D);
-}).catch(e=>console.warn('이순신 GLB:',e.message));
-// 일본군 함선은 복제하지 않고 동일 GLB를 네 번 독립 로딩합니다.
-Promise.allSettled(Array.from({length:4},()=>loadExtra(['./assets/japanese_warship.glb'],model=>{
- const root=new THREE.Group();root.add(normalizeModel(model,.78));root.visible=false;world.add(root);enemyFleet.push(root);return root;
-}))).then(()=>{enemyLoaded=enemyFleet.length===4;enemyShip=enemyFleet[0]||null;
- if(act===5)placeEnemyFleet();
- if(!enemyLoaded)console.warn('일본군 함선 일부 로딩 실패',enemyFleet.length);
-});
+async function loadExtras(n){
+ if(n===4&&!enemyLoaded){const tex=await getTexture('japanese_warship');if(enemyLoaded)return;for(let i=0;i<4;i++)enemyFleet.push(imageRoot(tex,.88));enemyLoaded=true;enemyShip=enemyFleet[0];}
+}
 function placeEnemyFleet(){
  const positions=[[.50,.15],[1.35,-.45],[-.35,-.85],[.85,-1.55]];
- enemyFleet.forEach((e,i)=>{e.visible=true;e.position.set(positions[i][0],0,positions[i][1]);e.rotation.set(0,Math.PI,0);e.scale.setScalar(1);});
+ enemyFleet.forEach((e,i)=>{e.visible=true;e.position.set(positions[i][0],0,positions[i][1]);e.rotation.set(0,0,0);e.scale.setScalar(1);e.userData.sprite.material.rotation=0;e.userData.sprite.material.opacity=1;});
 }
 let current=0,run=0,ready=false,activeTime=0,act=0,shakeEnd=0,burstNext=0;const bursts=[];let audioCtx=null;
 function statusMsg(s){status.textContent=s}
 function resetCamera(){camera.position.set(0,2.8,6.5);orbit.target.set(0,.1,0);orbit.update()}
-async function loadShip(i){const url='./assets/panokship'+String(i+1).padStart(2,'0')+'.glb';const model=await new Promise((ok,no)=>loader.load(url,g=>ok(g.scene),undefined,no));model.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());const factor=.68/Math.max(size.x,size.y,size.z);if(!Number.isFinite(factor))throw Error('GLB 크기 오류');model.scale.multiplyScalar(factor);model.position.set(-center.x*factor,-box.min.y*factor-.035,-center.z*factor);const root=new THREE.Group();root.add(model);root.position.set(coords[i][0],0,coords[i][1]);root.visible=false;world.add(root);return root}
-async function loadFleet(){
- // 개별 GLB 12개를 병렬 다운로드합니다. 첫 번째 함선이 준비되면 즉시 체험을 시작할 수 있습니다.
- // 이전 버전의 3척씩 순차 대기하던 구조보다 초기 대기 시간을 줄입니다.
- const tasks=Array.from({length:12},(_,i)=>loadShip(i).then(root=>{
-  ships[i]=root;loadedCount++;
-  if(i===0){ready=true;$('play').disabled=false;statusMsg('대장선 준비 완료 · 나머지 함선 '+loadedCount+'/12척 로딩 중');}
-  else if(!fleetReady)statusMsg('판옥선 '+loadedCount+'/12척 로딩 완료 · 체험 가능');
- }).catch(e=>{console.error('판옥선 '+(i+1)+'번 로딩 실패',e);statusMsg('판옥선 '+(i+1)+'번 파일 로딩 실패: '+e.message)}));
- await Promise.all(tasks);
- fleetReady=ships.every(Boolean);
- statusMsg(fleetReady?'판옥선 12척 준비 완료 · 체험 시작을 누르세요.':'일부 함선 로딩 실패 · 파일 경로를 확인하세요.');
+async function loadShip(i){if(ships[i])return;const tex=await getTexture('panokship'+String(i+1).padStart(2,'0'));if(ships[i])return;const root=imageRoot(tex,.72);root.position.set(coords[i][0],0,coords[i][1]);ships[i]=root;}
+async function prepare(n,token){
+ const indices=n===3?[]:n===4?[0,1,2]:Array.from({length:12},(_,i)=>i);
+ for(let j=0;j<indices.length;j+=3){if(token!==run)return;await Promise.all(indices.slice(j,j+3).map(loadShip));if(token===run)statusMsg('판옥선 '+Math.min(j+3,indices.length)+' / '+indices.length+'척 준비 완료');}
+ if(token!==run)return;await loadExtras(n);fleetReady=ships.every(Boolean);
 }
-
-function choose(n){stopMissFire();run++;battleNarrationId++;act=0;current=n;window.speechSynthesis?.cancel();ships.forEach(s=>{if(s)s.visible=false});if(admiral3D)admiral3D.visible=false;enemyFleet.forEach(e=>e.visible=false);islandGroup.visible=false;clearShots();clearFireSmoke();enemySinkTimes.clear();battleShotsFired=0;$('count').style.display='none';$('view').classList.remove('shake');resetCamera();bursts.forEach(b=>world.remove(b));bursts.length=0;const d=scenes[n];$('sceneTitle').textContent=d.title;$('hanja').textContent=d.hanja;$('reading').textContent=d.reading;$('meaning').textContent=d.meaning;$('explain').textContent=d.explain;$('question').textContent=d.question;$('result').textContent='';$('choices').replaceChildren();d.choices.forEach((choice,i)=>{const b=document.createElement('button');b.textContent=choice;b.onclick=()=>$('result').textContent=i===d.answer?'정답입니다!':'다시 생각해 보세요.';$('choices').append(b)});$('nav').replaceChildren();scenes.forEach((x,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'막';if(i===n)b.classList.add('active');b.onclick=()=>choose(i);$('nav').append(b)});$('play').textContent='▶ 제'+(n+1)+'막 체험 시작';$('badge').textContent=d.title;statusMsg(ready?'▶ 체험 시작을 누르세요.':'대장선 모델을 불러오는 중입니다…')}
+function choose(n){stopMissFire();run++;battleNarrationId++;act=0;current=n;window.speechSynthesis?.cancel();ships.forEach(s=>{if(s)s.visible=false});enemyFleet.forEach(e=>e.visible=false);islandGroup.visible=false;clearShots();clearFireSmoke();enemySinkTimes.clear();battleShotsFired=0;$('count').style.display='none';$('view').classList.remove('shake');resetCamera();bursts.forEach(b=>world.remove(b));bursts.length=0;const d=scenes[n];$('sceneTitle').textContent=d.title;$('hanja').textContent=d.hanja;$('reading').textContent=d.reading;$('meaning').textContent=d.meaning;$('explain').textContent=d.explain;$('question').textContent=d.question;$('result').textContent='';$('choices').replaceChildren();d.choices.forEach((choice,i)=>{const b=document.createElement('button');b.textContent=choice;b.onclick=()=>$('result').textContent=i===d.answer?'정답입니다!':'다시 생각해 보세요.';$('choices').append(b)});$('nav').replaceChildren();scenes.forEach((x,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'막';if(i===n)b.classList.add('active');b.onclick=()=>choose(i);$('nav').append(b)});$('play').textContent='▶ 제'+(n+1)+'막 체험 시작';$('badge').textContent=d.title;$('play').disabled=false;statusMsg('▶ 체험 시작을 누르세요.')}
 function voice(kind='male'){
  const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ko'));
- const male=/male|남성|injoon|준우|현우|민준|영훈|대성|heami-male/i;
+ const male=/\bmale\b|남성|injoon|준우|현우|민준|영훈|대성/i;
  const female=/female|여성|heami|유나|서연|지민|수진|선희/i;
  return (kind==='female'?vs.find(v=>female.test(v.name)&&!male.test(v.name)):vs.find(v=>male.test(v.name)&&!female.test(v.name)))||vs[0]||null;
 }
-function speakText(text,rate=.83){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=rate;u.pitch=.68;const v=voice(current>=3?'female':'male');if(v)u.voice=v;speechSynthesis.speak(u)}
+function speakText(text,rate=.83){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=rate;u.pitch=current>=3?1:.85;const v=voice(current>=3?'female':'male');if(v)u.voice=v;speechSynthesis.speak(u)}
 const battleLines=[
  '명량해전. 1597년 음력 9월, 이순신이 이끄는 조선 수군은 명량해협에서 일본 수군과 맞섰습니다.',
  '조선 수군은 좁은 물길과 빠른 조류, 판옥선의 화포를 활용하여 수적으로 우세한 일본 수군에 맞섰습니다.',
@@ -167,7 +153,7 @@ function narration(n){
     const target=enemyFleet[i];
     if(target&&target.visible)fireCannon(performance.now()/1000,target);
     else statusMsg('일본군 '+(i+1)+'번 함선 로딩을 확인해 주세요.');
-    setTimeout(()=>nextLine(i+1),2800);
+    setTimeout(()=>nextLine(i+1),5700);
    };
    if(!('speechSynthesis' in window)){
     statusMsg('음성 합성을 지원하지 않는 브라우저입니다.');
@@ -195,24 +181,26 @@ function caption(n){narration(n)}
 function initAudio(){try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){console.warn(e)}}
 function boom(){if(!audioCtx)return;const now=audioCtx.currentTime;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(95,now);o.frequency.exponentialRampToValueAtTime(36,now+.45);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.33,now+.015);g.gain.exponentialRampToValueAtTime(.0001,now+.8);o.connect(g).connect(audioCtx.destination);o.start(now);o.stop(now+.81);const length=Math.floor(audioCtx.sampleRate*.65),buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<length;i++)data[i]=Math.random()*2-1;const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();src.buffer=buffer;filter.type='lowpass';filter.frequency.value=700;gain.gain.setValueAtTime(.22,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.65);src.connect(filter).connect(gain).connect(audioCtx.destination);src.start(now);src.stop(now+.65)}
 function spray(){const geo=new THREE.SphereGeometry(.035,6,5),mat=new THREE.MeshBasicMaterial({color:0xd7edf1,transparent:true,opacity:.75});for(let i=0;i<10;i++){const m=new THREE.Mesh(geo,mat.clone());m.position.set((Math.random()-.5)*5,.05,Math.random()*3-1.5);world.add(m);bursts.push(m);setTimeout(()=>{world.remove(m);m.geometry.dispose();m.material.dispose();const j=bursts.indexOf(m);if(j>=0)bursts.splice(j,1)},700)}}
-function play(){
- if(!ready){statusMsg('첫 번째 판옥선 로딩 중입니다. 잠시 기다려 주세요.');return}
+async function play(){
+ const prepToken=++run;stopMissFire();battleNarrationId++;window.speechSynthesis?.cancel();act=0;clearShots();clearFireSmoke();ships.forEach(s=>{if(s)s.visible=false});enemyFleet.forEach(e=>e.visible=false);
+ $('play').disabled=true;initAudio();statusMsg('현재 막의 PNG 이미지 준비 중…');
+ try{await prepare(current,prepToken);}catch(e){if(prepToken===run){statusMsg(e.message+' · assets 폴더를 확인하세요.');$('play').disabled=false;}return;}
+ if(prepToken!==run)return;$('play').disabled=false;ready=true;
  stopMissFire();run++;battleNarrationId++;window.speechSynthesis?.cancel();act=current+1;act1Spoken=false;activeTime=performance.now()/1000;
  ships.forEach((s,i)=>{if(!s)return;s.visible=act===1?i===0:act===2||act===3;s.position.set(coords[i][0],0,coords[i][1]);s.rotation.set(0,0,0);s.scale.setScalar(1)});
- if(admiral3D)admiral3D.visible=false;
+ 
  enemyFleet.forEach(e=>e.visible=false);
  islandGroup.visible=false;clearShots();clearFireSmoke();enemySinkTimes.clear();battleShotsFired=0;
  $('count').style.display=act===1?'block':'none';$('count').textContent='조선 수군 1 / 12척';
  resetCamera();initAudio();sea.scale.y=1;enemySinking=false;enemySinkStart=0;lastFire=0;
  if(act===1){statusMsg('판옥선이 한 척씩 나타납니다.');return}
  if(act===2||act===3){
-  // 대장선은 화면 정중앙 선두로 이동하고 장군 GLB는 선수에 서 있습니다.
-  ships[0].position.set(0,0,.45);
+  // 대장선은 화면 정중앙 선두로 이동하고 장군이 합성된 panokship01.png를 사용합니다.
+  ships[0].position.set(0,0,.85);
   ships[0].scale.setScalar(1.65);
   // 화면 중앙을 향하도록 선두 대장선과 장군을 배치합니다.
-  ships[0].rotation.y=Math.PI;
-  if(admiral3D){admiral3D.position.set(0,.18,.68);admiral3D.rotation.y=Math.PI;admiral3D.visible=true;}
-  statusMsg(admiral3D?'대장선 선두 이동 · 이순신 장군의 결의':'장군 GLB를 불러오는 중입니다.');
+  ships[0].rotation.y=0;
+  statusMsg('대장선 선두 이동 · 이순신 장군의 결의');
   const token=run;setTimeout(()=>{if(token===run)caption(current)},1500);return;
  }
  if(act===4){
@@ -226,12 +214,12 @@ function play(){
   ships.forEach(s=>{if(s)s.visible=false});[0,1,2].forEach((i)=>{if(ships[i])ships[i].visible=true});
   ships[0].position.set(-.95,0,1.50);if(ships[1])ships[1].position.set(-1.75,0,.60);if(ships[2])ships[2].position.set(-.05,0,.45);
   if(enemyFleet.length)placeEnemyFleet();else statusMsg('일본군 함선 로딩 중 · 완료되면 등장합니다.');
-  statusMsg(enemyLoaded?'명량해전 · 포격과 일본군 함선 침몰':'명량해전 · 일본군 GLB 로딩 여부 확인 필요');
+  statusMsg(enemyLoaded?'명량해전 · 포격과 일본군 함선 침몰':'명량해전 · 일본군 PNG 로딩 여부 확인 필요');
   narration(4);return;
  }
 }
-$('play').onclick=play;$('speak').onclick=()=>{speechSynthesis?.cancel();narration(current)};$('prev').onclick=()=>choose((current+4)%5);$('next').onclick=()=>choose((current+1)%5);
-function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+$('play').onclick=play;$('speak').onclick=()=>{window.speechSynthesis?.cancel();if(current===4){stopMissFire();battleNarrationId++;if(act===5)play();else battleLines.forEach(line=>speakText(line,.82));}else narration(current)};$('prev').onclick=()=>choose((current+4)%5);$('next').onclick=()=>choose((current+1)%5);
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=Math.max(50,THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(25))/Math.min(1,w/h))));camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 let lastFire=0,enemySinking=false,enemySinkStart=0;
 function fireCannon(t,target){
  if(!target||!target.visible||enemySinkTimes.has(target)||!ships[0])return;
@@ -257,8 +245,8 @@ const fireSmoke=[];
 function clearFireSmoke(){for(const p of fireSmoke){world.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose()}fireSmoke.length=0;}
 function igniteShip(target,time){
  const center=target.position.clone();
- for(let i=0;i<48;i++){
-  const smoke=i>=22;
+ for(let i=0;i<(mobile?20:48);i++){
+  const smoke=i>=(mobile?9:22);
   const mesh=new THREE.Mesh(new THREE.SphereGeometry(smoke?.075:.05,7,5),new THREE.MeshBasicMaterial({color:smoke?0x313638:(i%3===0?0xffc044:0xff4b0a),transparent:true,opacity:smoke?.66:.96,depthWrite:false}));
   mesh.position.copy(center).add(new THREE.Vector3((Math.random()-.5)*.35,.15+Math.random()*.18,(Math.random()-.5)*.35));
   world.add(mesh);fireSmoke.push({mesh,born:time,life:smoke?5.4:2.2,smoke,dx:(Math.random()-.5)*.12,dz:(Math.random()-.5)*.12});
@@ -283,8 +271,7 @@ renderer.setAnimationLoop(t=>{
   if(joined===12&&fleetReady&&!act1Spoken){act1Spoken=true;caption(0);statusMsg('판옥선 12척 집결 완료')}
  }
  if(act===2||act===3){
-  ships[0].position.z=Math.min(1.1,.45+Math.max(0,time-activeTime)*.11);
-  if(admiral3D&&admiral3D.visible&&ships[0])admiral3D.position.z=ships[0].position.z+.23;
+  ships[0].position.z=Math.min(1.55,.85+Math.max(0,time-activeTime)*.11);
  }
  if(act===4){
   const elapsed=Math.min(1,(time-activeTime)/3);
@@ -300,7 +287,7 @@ renderer.setAnimationLoop(t=>{
    if(f>=1){shotGroup.remove(o.mesh);shots.splice(i,1);spray();if(!o.miss&&o.target&&!enemySinkTimes.has(o.target)){enemySinkTimes.set(o.target,time);boom();igniteShip(o.target,time);}}
   }
   enemyFleet.forEach((e,i)=>{if(!enemySinkTimes.has(e))return;const f=Math.min(1,(time-enemySinkTimes.get(e))/4.5);
-   e.position.y=-f*.95;e.rotation.z=(i%2?-.9:.9)*f;
+   e.position.y=-f*.95;e.userData.sprite.material.rotation=(i%2?-.9:.9)*f;e.userData.sprite.material.opacity=1-f;
    if(f>=1)e.visible=false;
   });
   if(enemyFleet.length===4&&enemyFleet.every(e=>!e.visible)&&enemySinkTimes.size===4)statusMsg('일본군 함선 4척 침몰 · 명량해전의 승리');
@@ -308,5 +295,5 @@ renderer.setAnimationLoop(t=>{
 
  orbit.update();renderer.render(scene,camera)
 });
-choose(0);world.visible=true;loadFleet();
+choose(0);world.visible=true;
 </script></body></html>
